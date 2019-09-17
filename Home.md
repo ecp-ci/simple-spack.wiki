@@ -9,5 +9,7 @@ In more detail, this example uses these features:
 * Specify the stages for the CI pipeline: in this case there are two: build and test
 * Specify the job control parameters, such as the batch scheduler environment variable settings and the tags which indicate which runner to use. tags identify help to identify the platform and scheduler the runner corresponds to.
 * The spack environment feature is used. This allows you to create different sets of packages (environments) which one can use where you need a certain set of packages to accomplish a task.
-* We build the miniqmc application using the shell runner and then execute it using the batch runner.
+* We build the miniqmc application using the batch runner and then execute it using the batch runner.   The .gitlab-ci.yml file could easily be modified to use the shell runner to build and then the batch runner to test.  That would be a typical use case.  There was no shell runner available on the ALCF gitlab test instance when this example was written and tested.
+
+For more information contact me (Jim Galarowicz at jgalarowicz@newmexicoconsortium.org)
 
