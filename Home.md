@@ -3,3 +3,11 @@ This example shows usage of spack environments to build the proxy application mi
 spack builds miniqmc in the myminiqmc environment in the build stage, then in the test stage the myminiqmc environment is activated and the miniqmc application is executed.  This shows that by activating the environment the path to miniqmc is set.
 
 This example is setup to run at ALCF on their test gitlab-ci environment.  To run elsewhere change the tags and variable settings.
+
+In more detail, this example uses these features:
+* Uses the feature only: Specifies that this CI pipeline will 'only' run when initiated via the the web GUI (CI / CD -> Pipelines -> Run Pipeline).
+* Specify the stages for the CI pipeline: in this case there are two: build and test
+* Specify the job control parameters, such as the batch scheduler environment variable settings and the tags which indicate which runner to use. tags identify help to identify the platform and scheduler the runner corresponds to.
+* The spack environment feature is used. This allows you to create different sets of packages (environments) which one can use where you need a certain set of packages to accomplish a task.
+* We build the miniqmc application using the shell runner and then execute it using the batch runner.
+
